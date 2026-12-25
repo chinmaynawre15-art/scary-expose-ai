@@ -1,1 +1,260 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scary Expose AI | Premium Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+ --gold:#d6ae58;
+ --gold2:#f4d58a;
+ --bg:#080808;
+ --panel:#111111;
+ --muted:#898989;
+ --border:rgba(214,174,88,.22);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:#f5f1e8;
+ font-family:Inter,Arial,sans-serif;
+}
+button,input,select{font:inherit}
+.app{min-height:100vh;display:flex}
+.sidebar{
+ width:255px;position:fixed;inset:0 auto 0 0;
+ background:#0d0d0d;border-right:1px solid var(--border);
+ padding:26px 17px;z-index:5;
+}
+.logo{
+ font-family:Cinzel,serif;color:var(--gold);
+ font-size:21px;font-weight:800;letter-spacing:1.5px;
+ line-height:1.5;padding:0 10px;
+}
+.logo small{
+ display:block;font:10px Inter,sans-serif;
+ letter-spacing:4px;color:#888;
+}
+.nav-title{
+ font-size:10px;color:#686868;letter-spacing:2px;
+ margin:35px 12px 12px;
+}
+.nav button{
+ width:100%;padding:13px 14px;margin:3px 0;
+ background:transparent;border:1px solid transparent;
+ color:#aaa;text-align:left;border-radius:8px;
+ cursor:pointer;font-size:13px;
+}
+.nav button:hover,.nav button.active{
+ background:#211c12;color:var(--gold2);
+ border-color:var(--border);
+}
+.main{margin-left:255px;width:calc(100% - 255px)}
+.topbar{
+ height:76px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 38px;background:#0b0b0b;
+}
+.status{font-size:11px;color:#69ce8e}
+.status:before{content:"● ";color:#69ce8e}
+.profile{
+ border:1px solid var(--border);padding:9px 13px;
+ border-radius:8px;font-size:12px;color:var(--gold2);
+}
+.content{max-width:1200px;margin:auto;padding:38px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:10px}
+h1,h2,h3{font-family:Cinzel,serif}
+h1{font-size:36px;margin:12px 0}
+h1 span{color:var(--gold)}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7}
+.panel{
+ background:linear-gradient(145deg,#171717,#101010);
+ border:1px solid var(--border);border-radius:13px;
+ padding:25px;margin-top:26px;
+ box-shadow:0 12px 35px #0005;
+}
+.panel-title{font-size:16px;color:var(--gold2);margin:0 0 22px}
+label{display:block;font-size:11px;color:#b7a57d;margin:18px 0 9px}
+input,select{
+ width:100%;background:#090909;color:white;
+ border:1px solid #393123;border-radius:7px;
+ padding:14px;outline:none;
+}
+input:focus,select:focus{border-color:var(--gold)}
+.primary{
+ width:100%;margin-top:22px;padding:16px;
+ border:0;border-radius:7px;
+ background:linear-gradient(110deg,#ad8237,#f0d28a,#ad8237);
+ color:#17120a;font-weight:800;letter-spacing:1px;
+ cursor:pointer;
+}
+.primary:hover{filter:brightness(1.12)}
+.primary:disabled{opacity:.55;cursor:wait}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-top:22px;
+}
+.tile{
+ padding:19px;background:#121212;
+ border:1px solid var(--border);border-radius:10px;
+}
+.tile-icon{font-size:22px}
+.tile h3{font-size:12px;color:var(--gold2);margin:12px 0 7px}
+.tile p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.activity{
+ background:#090909;border:1px solid #29251d;
+ border-radius:8px;padding:17px;
+ color:#aaa;font-size:12px;line-height:2;
+ min-height:90px;white-space:pre-wrap;
+}
+.footer{padding:35px;text-align:center;color:#555;font-size:10px;letter-spacing:2px}
+.hidden{display:none!important}
+.page{display:none}
+.page.active{display:block}
+.notice{color:#b9a77f;font-size:11px;line-height:1.7;margin-top:12px}
+@media(max-width:800px){
+ .sidebar{width:70px;padding:20px 8px}
+ .logo{font-size:10px;padding:0;text-align:center}
+ .logo small,.nav-title,.nav button span{display:none}
+ .nav button{text-align:center;font-size:17px;padding:13px 3px}
+ .main{margin-left:70px;width:calc(100% - 70px)}
+ .content{padding:22px 15px}
+ .topbar{padding:0 15px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ h1{font-size:27px}
+}
+@media(max-width:430px){
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">SCARY EXPOSE<small>ARTIFICIAL INTELLIGENCE</small></div>
+ <div class="nav-title">WORKSPACE</div>
+ <div class="nav">
+  <button class="active" onclick="showPage('home',this)">⌂ <span>Dashboard</span></button>
+  <button onclick="showPage('create',this)">✦ <span>Create Video</span></button>
+  <button onclick="showPage('script',this)">▤ <span>Script Studio</span></button>
+  <button onclick="showPage('voice',this)">♫ <span>Voice Studio</span></button>
+  <button onclick="showPage('history',this)">◷ <span>Video History</span></button>
+ </div>
+ <div class="nav-title">SYSTEM</div>
+ <div class="nav">
+  <button onclick="showPage('settings',this)">⚙ <span>Settings</span></button>
+ </div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+ <div class="status">Studio interface ready</div>
+ <div class="profile">✦ PREMIUM STUDIO</div>
+</header>
+
+<main class="content">
+<section id="home" class="page active">
+ <div class="eyebrow">YOUR AI PRODUCTION WORKSPACE</div>
+ <h1>SCARY EXPOSE <span>AI</span></h1>
+ <p class="subtitle">Create cinematic Hindi YouTube Shorts with your AI production studio.</p>
+ <div class="panel">
+  <h2 class="panel-title">✦ Create a new video</h2>
+  <label for="topic">VIDEO TOPIC</label>
+  <input id="topic" placeholder="Enter your video topic...">
+  <div class="grid">
+   <div><label for="duration">DURATION</label>
+    <select id="duration"><option>30 seconds</option><option>45 seconds</option><option>60 seconds</option></select>
+   </div>
+   <div><label for="language">LANGUAGE</label>
+    <select id="language"><option>Hindi</option><option>Hindi + English</option></select>
+   </div>
+   <div><label for="voice">VOICE</label>
+    <select id="voice"><option>Natural Male</option><option>Natural Female</option></select>
+   </div>
+  </div>
+  <button class="primary" onclick="startGeneration()">✦ GENERATE VIDEO</button>
+  <p class="notice">The dashboard is ready. AI generation will become available after the backend and Windows agent are connected.</p>
+ </div>
+ <div class="eyebrow" style="margin-top:35px">PRODUCTION MODULES</div>
+ <div class="grid">
+  <div class="tile"><div class="tile-icon">✎</div><h3>AI SCRIPT WRITER</h3><p>Hindi hooks, stories and narration.</p></div>
+  <div class="tile"><div class="tile-icon">♫</div><h3>AI VOICE ENGINE</h3><p>Natural Hindi voice generation.</p></div>
+  <div class="tile"><div class="tile-icon">▣</div><h3>FOOTAGE FINDER</h3><p>Matching licensed video footage.</p></div>
+  <div class="tile"><div class="tile-icon">✂</div><h3>AUTO VIDEO EDITOR</h3><p>Editing, music and subtitles.</p></div>
+  <div class="tile"><div class="tile-icon">▧</div><h3>THUMBNAIL MAKER</h3><p>Cinematic Shorts thumbnails.</p></div>
+  <div class="tile"><div class="tile-icon">⇩</div><h3>VIDEO EXPORT</h3><p>1080 × 1920 MP4 to your PC.</p></div>
+ </div>
+</section>
+
+<section id="create" class="page">
+ <div class="eyebrow">AUTOMATED PRODUCTION</div><h1>Create <span>Video</span></h1>
+ <div class="panel"><h2 class="panel-title">Video generation</h2>
+ <p class="subtitle">Enter your topic on the dashboard to prepare a production job.</p>
+ <button class="primary" onclick="showPage('home',document.querySelector('.nav button'))">GO TO DASHBOARD</button>
+ </div>
+</section>
+
+<section id="script" class="page">
+ <div class="eyebrow">CONTENT CREATION</div><h1>Script <span>Studio</span></h1>
+ <div class="panel"><h2 class="panel-title">Hindi Script Workspace</h2>
+ <textarea id="scriptText" style="width:100%;height:240px;background:#090909;color:white;border:1px solid #393123;border-radius:8px;padding:15px" placeholder="Your AI-generated Hindi script will appear here after backend connection..."></textarea>
+ <p class="notice">AI script generation is not connected yet.</p>
+ </div>
+</section>
+
+<section id="voice" class="page">
+ <div class="eyebrow">AUDIO PRODUCTION</div><h1>Voice <span>Studio</span></h1>
+ <div class="panel"><h2 class="panel-title">Hindi AI Voice</h2>
+ <p class="subtitle">Natural male or female Hindi narration will be generated after connecting the TTS service.</p>
+ </div>
+</section>
+
+<section id="history" class="page">
+ <div class="eyebrow">YOUR PROJECTS</div><h1>Video <span>History</span></h1>
+ <div class="panel"><p class="subtitle">Your generated video history will appear here once the backend is connected.</p></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="eyebrow">CONFIGURATION</div><h1>Studio <span>Settings</span></h1>
+ <div class="panel"><h2 class="panel-title">Export Preferences</h2>
+ <label>VIDEO FORMAT</label><input value="MP4 · H.264" readonly>
+ <label>RESOLUTION</label><input value="1080 × 1920 · 9:16" readonly>
+ <label>LOCAL EXPORT FOLDER</label><input value="D:\ScaryExpose\Videos" readonly>
+ <p class="notice">The local Windows agent will connect this export folder.</p>
+ </div>
+</section>
+
+<div class="panel">
+ <h2 class="panel-title">◉ AGENT ACTIVITY</h2>
+ <div id="activity" class="activity">Studio initialized.
+Waiting for backend connection...</div>
+</div>
+</main>
+<footer class="footer">SCARY EXPOSE AI · PREMIUM VIDEO PRODUCTION STUDIO</footer>
+</div>
+</div>
+
+<script>
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+function startGeneration(){
+ const topic=document.getElementById('topic').value.trim();
+ const activity=document.getElementById('activity');
+ if(!topic){alert('Please enter a video topic.');return;}
+ activity.textContent=
+ 'Topic received: '+topic+
+ '\nLanguage: Hindi'+
+ '\nVoice: '+document.getElementById('voice').value+
+ '\nDuration: '+document.getElementById('duration').value+
+ '\n\nDashboard configuration saved in this session.'+
+ '\nBackend connection required before actual video generation.';
+}
+</script>
+</body>
+</html>
